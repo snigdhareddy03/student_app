@@ -1,0 +1,103 @@
+<Layouts.app flash={@flash}>
+  <.header>
+    Listing Students
+    <:actions>
+      <.button href={~p"/students/new"}>
+        <.icon name="hero-plus" /> New Student
+      </.button>
+    </:actions>
+  </.header>
+
+  <form method="get" action={~p"/students"} class="mb-6 flex gap-4 items-end" onchange="this.submit()">
+
+  <div>
+  <label>Age</label>
+
+  <select name="age_operator">
+    <option value="">Select</option>
+    <option value="gt" selected={@filters["age_operator"] == "gt"}>
+      Greater Than
+    </option>
+
+    <option value="lt" selected={@filters["age_operator"] == "lt"}>
+      Less Than
+    </option>
+
+    <option value="eq" selected={@filters["age_operator"] == "eq"}>
+      Equal To
+    </option>
+  </select>
+</div>
+
+<div>
+  <label>Age Value</label>
+
+  <input
+    type="number"
+    name="age"
+    value={@filters["age"]}
+    placeholder="Enter Age"
+  />
+</div>
+
+  <div>
+    <label>Department</label>
+    <select name="department">
+      <option value="">All Departments</option>
+
+      <option
+        :for={dept <- @departments}
+        value={dept}
+        selected={@filters["department"] == dept}
+      >
+        {dept}
+      </option>
+    </select>
+  </div>
+
+  <div>
+    <label>College</label>
+    <select name="college">
+      <option value="">All Colleges</option>
+
+      <option
+        :for={college <- @colleges}
+        value={college}
+        selected={@filters["college"] == college}
+      >
+        {college}
+      </option>
+    </select>
+  </div>
+  <.link
+  navigate={~p"/students"}
+  class="rounded-md bg-gray-500 px-4 py-2 text-white hover:bg-gray-600">
+  Clear Filters
+</.link>
+
+
+</form>
+  <!-- TABLE STARTS HERE -->
+
+  <.table id="students" rows={@students} row_click={&JS.navigate(~p"/students/#{&1}")}>
+    <:col :let={student} label="Name">{student.name}</:col>
+    <:col :let={student} label="Email">{student.email}</:col>
+    <:col :let={student} label="Age">{student.age}</:col>
+    <:col :let={student} label="Department">{student.department}</:col>
+    <:col :let={student} label="College">{student.college}</:col>
+
+    <:action :let={student}>
+      <div class="sr-only">
+        <.link navigate={~p"/students/#{student}"}>Show</.link>
+      </div>
+      <.link navigate={~p"/students/#{student}/edit"}>Edit</.link>
+    </:action>
+
+    <:action :let={student}>
+      <.link href={~p"/students/#{student}"} method="delete" data-confirm="Are you sure?">
+        Delete
+      </.link>
+    </:action>
+
+  </.table>
+</Layouts.app>

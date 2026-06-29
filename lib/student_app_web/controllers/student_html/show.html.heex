@@ -1,0 +1,22 @@
+<Layouts.app flash={@flash}>
+  <.header>
+    Student {@student.id}
+    <:subtitle>This is a student record from your database.</:subtitle>
+    <:actions>
+      <.button navigate={~p"/students"}>
+        <.icon name="hero-arrow-left" />
+      </.button>
+      <.button variant="primary" navigate={~p"/students/#{@student}/edit?return_to=show"}>
+        <.icon name="hero-pencil-square" /> Edit student
+      </.button>
+    </:actions>
+  </.header>
+
+  <.list>
+    <:item title="Name">{@student.name}</:item>
+    <:item title="Email">{@student.email}</:item>
+    <:item title="Age">{@student.age}</:item>
+    <:item title="Department">{@student.department}</:item>
+    <:item title="College">{@student.college}</:item>
+  </.list>
+</Layouts.app>
